@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>plex-anime-metadata-provider</Name>
+  <Repository>ghcr.io/thrathius/plex-anime-metadata-provider:latest</Repository>
+  <Registry>https://github.com/Thrathius/plex-anime-metadata-provider/pkgs/container/plex-anime-metadata-provider</Registry>
+  <Branch><Tag>latest</Tag></Branch>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Thrathius/plex-anime-metadata-provider/issues</Support>
+  <Project>https://github.com/Thrathius/plex-anime-metadata-provider</Project>
+  <Overview>A self-hostable Plex Custom Metadata Provider for anime. Aggregates AniDB (official HTTP API) and MyAnimeList (via Jikan) into a single HTTP service that speaks Plex's new Custom Metadata Provider protocol (PMS 1.43+). Does not scrape either site: uses AniDB's registered HTTP API + its public title dump, and Jikan's read-only API, both rate-limited and cached on disk.&#10;&#10;IMPORTANT: You must register your own free AniDB HTTP API client name at https://anidb.net/perl-bin/animedb.pl?show=client before this container will return real AniDB data, and set it as ANIDB_CLIENT_NAME below. Full setup and Plex-registration instructions are in the README: https://github.com/Thrathius/plex-anime-metadata-provider</Overview>
+  <Category>MediaServer:Video Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8385]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/Thrathius/plex-anime-metadata-provider/main/unraid-templates/plex-anime-metadata-provider.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Thrathius/plex-anime-metadata-provider/main/icon-128.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs></PostArgs>
+  <DonateText></DonateText>
+  <DonateLink></DonateLink>
+  <Requires></Requires>
+  <Config Name="WebUI Port" Target="8385" Default="8385" Mode="tcp" Description="Port the provider's HTTP API listens on. Point Plex's custom metadata provider setting at this port." Type="Port" Display="always-hidden" Required="true" Mask="false">8385</Config>
+  <Config Name="Appdata" Target="/app/data" Default="/mnt/user/appdata/plex-anime-metadata-provider" Mode="rw" Description="Persistent cache + AniDB title index storage. Keep this on a persistent share." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/plex-anime-metadata-provider</Config>
+  <Config Name="ANIDB_CLIENT_NAME" Target="ANIDB_CLIENT_NAME" Default="" Mode="" Description="REQUIRED. Your own registered AniDB HTTP API client name. Register free at https://anidb.net/perl-bin/animedb.pl?show=client" Type="Variable" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="ANIDB_CLIENT_VERSION" Target="ANIDB_CLIENT_VERSION" Default="1" Mode="" Description="AniDB client version number. Bump this if you ever change how the container talks to AniDB." Type="Variable" Display="always" Required="true" Mask="false">1</Config>
+  <Config Name="PROVIDER_IDENTIFIER" Target="PROVIDER_IDENTIFIER" Default="tv.plex.agents.custom.yourname.anianime" Mode="" Description="Unique Plex provider identifier. Must start with tv.plex.agents.custom. and contain only letters, numbers, and periods. Change 'yourname' to something unique to you." Type="Variable" Display="always" Required="true" Mask="false">tv.plex.agents.custom.yourname.anianime</Config>
+  <Config Name="PROVIDER_TITLE" Target="PROVIDER_TITLE" Default="Anime Metadata (AniDB + MyAnimeList)" Mode="" Description="Human-readable provider name shown inside Plex." Type="Variable" Display="always" Required="false" Mask="false">Anime Metadata (AniDB + MyAnimeList)</Config>
+  <Config Name="ANIDB_MIN_INTERVAL_MS" Target="ANIDB_MIN_INTERVAL_MS" Default="2000" Mode="" Description="Minimum milliseconds between AniDB HTTP API requests. Do not lower below 2000 - AniDB will ban abusive clients." Type="Variable" Display="advanced" Required="false" Mask="false">2000</Config>
+  <Config Name="ANIDB_TITLES_REFRESH_HOURS" Target="ANIDB_TITLES_REFRESH_HOURS" Default="24" Mode="" Description="How often (hours) to refresh the AniDB title dump used for title search." Type="Variable" Display="advanced" Required="false" Mask="false">24</Config>
+  <Config Name="ANIDB_CACHE_TTL_HOURS" Target="ANIDB_CACHE_TTL_HOURS" Default="72" Mode="" Description="How long (hours) individual AniDB anime records stay cached before re-fetching." Type="Variable" Display="advanced" Required="false" Mask="false">72</Config>
+  <Config Name="JIKAN_CACHE_TTL_HOURS" Target="JIKAN_CACHE_TTL_HOURS" Default="24" Mode="" Description="How long (hours) individual MyAnimeList/Jikan records stay cached before re-fetching." Type="Variable" Display="advanced" Required="false" Mask="false">24</Config>
+  <Config Name="LOG_LEVEL" Target="LOG_LEVEL" Default="info" Mode="" Description="Log verbosity: debug, info, warn, or error." Type="Variable" Display="advanced" Required="false" Mask="false">info</Config>
+</Container>

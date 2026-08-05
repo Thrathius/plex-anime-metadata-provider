@@ -78,6 +78,41 @@ cp .env.example .env   # edit as above
 docker compose up -d --build
 ```
 
+## Unraid installation (easiest option)
+
+A ready-to-use Docker image is built and published automatically to GitHub Container Registry
+(`ghcr.io/thrathius/plex-anime-metadata-provider:latest`) on every update, along with a
+Community Applications-compatible template.
+
+**Option A — via Community Applications template repository:**
+
+1. In Unraid, go to **Apps** (Community Applications) → click the gear icon (Settings) →
+   **Template repositories**.
+2. Add this URL and click **Save**:
+   `https://github.com/Thrathius/plex-anime-metadata-provider`
+3. Go back to **Apps**, search for `plex-anime-metadata-provider`, and click **Install**.
+4. Fill in the two required fields the template asks for:
+   - **ANIDB_CLIENT_NAME** — your own registered AniDB client name (see
+     [AniDB Client Registration](#anidb-client-registration) above; there is no way around
+     registering your own — it's free and takes ~2 minutes).
+   - **PROVIDER_IDENTIFIER** — change `yourname` to something unique to you, e.g.
+     `tv.plex.agents.custom.jsmith.anianime`.
+5. Click **Apply**. The container starts listening on port `8385` (mapped to the same port
+   on the host by default — change it in the template if it conflicts with something else).
+6. Point Plex's Custom Metadata Provider setting at `http://<your-unraid-ip>:8385/` (see
+   [Registering with Plex](#registering-with-plex) above).
+
+**Option B — manual template import (no repo add needed):**
+
+1. In Unraid, go to **Docker** → **Add Container**.
+2. Click **Template** (top-right) → paste this URL into "Template URL to load config":
+   `https://raw.githubusercontent.com/Thrathius/plex-anime-metadata-provider/main/unraid-templates/plex-anime-metadata-provider.xml`
+3. Fill in `ANIDB_CLIENT_NAME` and `PROVIDER_IDENTIFIER` as in step 4 above, then **Apply**.
+
+Persistent cache data (AniDB title index + cached AniDB/MAL records) is stored at
+`/mnt/user/appdata/plex-anime-metadata-provider` by default — safe to back up or clear if
+you ever want a fresh cache.
+
 ## Registering with Plex
 
 Custom Metadata Providers are a beta feature of Plex Media Server 1.43+. Point your PMS at
