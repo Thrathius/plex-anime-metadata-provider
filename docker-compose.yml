@@ -1,0 +1,11 @@
+services:
+  plex-anime-metadata:
+    build: .
+    container_name: plex-anime-metadata
+    restart: unless-stopped
+    ports:
+      - "8385:8385"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
